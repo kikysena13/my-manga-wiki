@@ -1,0 +1,24 @@
+{% if page.toc %}
+<nav class="toc-panel" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    {% for heading in page.toc %}
+    <li>
+      <a href="#{{ heading.id }}">{{ heading.title }}</a>
+      {% if heading.children %}
+      <ol>
+        {% for child in heading.children %}
+        <li><a href="#{{ child.id }}">{{ child.title }}</a></li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</nav>
+{% else %}
+<nav class="toc-panel toc-empty" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <p>Sections will appear here as this entry grows.</p>
+</nav>
+{% endif %}

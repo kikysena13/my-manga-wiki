@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} — {{ config.title }}{% endblock title %}
+{% block content %}
+<header class="page-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ get_url(path='/') }}">Archive</a><span>/</span><span>{{ section.title }}</span></nav>
+  <p class="eyebrow">{{ section.extra.eyebrow | default(value="Archive section") }}</p>
+  <h1>{{ section.title }}</h1>
+  {% if section.description %}<p class="lede">{{ section.description }}</p>{% endif %}
+</header>
+
+<div class="section-toolbar">
+  <span>{{ section.pages | length }} entries</span>
+  {% if section.components and section.components[0] == "characters" %}
+  <div class="alphabet" aria-label="Alphabetical index">
+    {% for letter in ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"] %}
+    <a href="#{{ letter }}">{{ letter }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+
+<div class="entry-grid">
+  {% for page in section.pages %}
+  <article class="entry-card" id="{{ page.title | truncate(length=1, end='') }}">
+    <a href="{{ page.permalink }}">
+      {% if page.extra.portrait %}
+      <img src="{{ get_url(path=page.extra.portrait) }}" alt="{{ page.extra.name | default(value=page.title) }}" loading="lazy">
+      {% elif page.extra.cover %}
+      <img src="{{ get_url(path=page.extra.cover) }}" alt="{{ page.title }}" loading="lazy">
+      {% else %}
+      <div class="entry-placeholder"><span>{{ page.title | truncate(length=1, end='') }}</span></div>
+      {% endif %}
+      <div class="entry-card-copy">
+        <p>{{ page.extra.article_type | default(value="Entry") }}</p>
+        <h2>{{ page.title }}</h2>
+        {% if page.description %}<span>{{ page.description }}</span>{% endif %}
+      </div>
+    </a>
+  </article>
+  {% endfor %}
+</div>
+{% endblock content %}

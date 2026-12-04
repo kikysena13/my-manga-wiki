@@ -1,0 +1,26 @@
+base_url = "http://127.0.0.1:1111/"
+title = "Asteria Archive"
+description = "An original manga universe encyclopedia"
+default_language = "en"
+compile_sass = true
+build_search_index = true
+generate_feeds = true
+
+taxonomies = [
+  { name = "categories", feed = true },
+  { name = "tags", feed = true }
+]
+
+[search]
+include_title = true
+include_description = true
+include_path = true
+include_content = true
+
+[markdown]
+[markdown.highlighting]
+theme = "catppuccin-mocha"
+
+[extra]
+brand = "ASTERIA"
+subtitle = "Chronicles of the Star-Bound"

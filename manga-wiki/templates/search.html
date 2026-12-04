@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Search — {{ config.title }}{% endblock title %}
+{% block content %}
+<header class="page-header search-header">
+  <p class="eyebrow">Universe index</p><h1>Search the archive</h1>
+</header>
+<div class="search-page">
+  <form class="search-box" role="search">
+    <label class="sr-only" for="search-input">Search</label>
+    <input id="search-input" type="search" placeholder="Search titles, aliases, lore…" autocomplete="off" autofocus>
+  </form>
+  <p id="search-status" aria-live="polite"></p>
+  <div id="search-results" class="search-results"></div>
+</div>
+<script src="{{ get_url(path='elasticlunr.min.js') }}" defer></script>
+<script src="{{ get_url(path='js/search.js') }}" defer></script>
+{% endblock content %}

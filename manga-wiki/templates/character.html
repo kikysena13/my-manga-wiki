@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block content %}
+<article class="wiki-article">
+  <header class="article-header">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ get_url(path='/') }}">Archive</a><span>›</span><a href="{{ get_url(path='characters/') }}">Characters</a><span>›</span><span>{{ page.title }}</span>
+    </nav>
+    <div class="article-tabs"><span class="active">Article</span><a href="{{ get_url(path='characters/') }}">Character index</a><span class="article-type">{{ page.extra.article_type | default(value="Character") }}</span></div>
+    <p class="eyebrow">Character profile</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+  </header>
+  <div class="wiki-columns">
+    <aside class="article-rail">{% include "partials/toc.html" %}</aside>
+    <div class="article-main">
+      {% if page.extra.quote %}<blockquote class="character-quote">“{{ page.extra.quote }}”</blockquote>{% endif %}
+      {% if page.extra.spoiler %}<details class="spoiler"><summary>Spoiler warning — major character revelations</summary><div>{{ page.extra.spoiler }}</div></details>{% endif %}
+      <div class="article-body">{{ page.content | safe }}</div>
+      {% if page.extra.related %}
+      <section class="related-panel"><h2>Related articles</h2><ul>{% for item in page.extra.related %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul></section>
+      {% endif %}
+    </div>
+    <aside class="infobox">
+      {% if page.extra.portrait %}<img class="infobox-portrait" src="{{ get_url(path=page.extra.portrait) }}" alt="{{ page.extra.name | default(value=page.title) }} portrait">{% endif %}
+      <div class="infobox-heading"><h2>{{ page.extra.name | default(value=page.title) }}</h2>{% if page.extra.japanese_name %}<p>{{ page.extra.japanese_name }}</p>{% endif %}</div>
+      <dl>
+        {% if page.extra.aliases %}<div><dt>Aliases</dt><dd>{{ page.extra.aliases | join(sep=", ") }}</dd></div>{% endif %}
+        {% if page.extra.titles %}<div><dt>Titles</dt><dd>{{ page.extra.titles | join(sep=", ") }}</dd></div>{% endif %}
+        {% if page.extra.age %}<div><dt>Age</dt><dd>{{ page.extra.age }}</dd></div>{% endif %}
+        {% if page.extra.gender %}<div><dt>Gender</dt><dd>{{ page.extra.gender }}</dd></div>{% endif %}
+        {% if page.extra.birthday %}<div><dt>Birthday</dt><dd>{{ page.extra.birthday }}</dd></div>{% endif %}
+        {% if page.extra.height %}<div><dt>Height</dt><dd>{{ page.extra.height }}</dd></div>{% endif %}
+        {% if page.extra.weight %}<div><dt>Weight</dt><dd>{{ page.extra.weight }}</dd></div>{% endif %}
+        {% if page.extra.species %}<div><dt>Species</dt><dd>{{ page.extra.species }}</dd></div>{% endif %}
+        {% if page.extra.occupation %}<div><dt>Occupation</dt><dd>{{ page.extra.occupation }}</dd></div>{% endif %}
+        {% if page.extra.affiliation %}<div><dt>Affiliation</dt><dd>{{ page.extra.affiliation }}</dd></div>{% endif %}
+        {% if page.extra.status %}<div><dt>Status</dt><dd><span class="status-dot"></span>{{ page.extra.status }}</dd></div>{% endif %}
+        {% if page.extra.first_appearance %}<div><dt>First appearance</dt><dd>{{ page.extra.first_appearance }}</dd></div>{% endif %}
+      </dl>
+    </aside>
+  </div>
+</article>
+{% endblock content %}

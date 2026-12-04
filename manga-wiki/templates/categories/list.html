@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Categories — {{ config.title }}{% endblock title %}
+{% block content %}<header class="page-header"><p class="eyebrow">Index</p><h1>Categories</h1></header><div class="entry-grid">{% for term in terms %}<article class="entry-card"><a href="{{ term.permalink }}"><div class="entry-card-copy"><p>Category</p><h2>{{ term.name }}</h2><span>{{ term.pages | length }} entries</span></div></a></article>{% endfor %}</div>{% endblock content %}
