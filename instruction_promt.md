@@ -328,3 +328,251 @@ manga-wiki/
 │   ├── character.html
 │   └── partials/
 └── sass/
+
+---
+
+# PHASE 2: Full-stack React + Rust Axum + MySQL Migration
+
+The original Zola static site has already been created in `manga-wiki/`.
+
+Build the complete full-stack replacement inside `Mangawiki-new/`.
+
+## Goal
+
+Replace Zola runtime behavior with:
+
+- Frontend: React + TypeScript + Vite
+- Backend: Rust + Axum
+- Database: MySQL via SQLx
+- Content migration: Rust importer from the existing Zola Markdown files
+- Assets: local files only; preserve existing images
+
+Do not modify or delete `manga-wiki/`. It is the source/reference project.
+
+The result must preserve the existing Mayien Archive visual direction, article content, navigation, images, categories, tags, spoiler handling, related articles, dark mode, responsive layout, and search experience.
+
+## Existing target structure
+
+Use and complete this structure:
+
+```text
+Mangawiki-new/
+├── frontend/
+├── backend/
+├── database/
+│   └── migrations/
+├── migration/
+└── static-assets/
+```
+
+## Backend requirements
+
+Implement the API in `Mangawiki-new/backend`.
+
+Use Axum, Tokio, SQLx, MySQL, Serde, Tower HTTP CORS, tracing, and dotenvy.
+
+Read `DATABASE_URL` from `backend/.env`.
+
+Implement:
+
+```text
+GET /health
+GET /api/articles
+GET /api/articles/:slug
+GET /api/articles/random
+GET /api/articles?type=character
+GET /api/articles?category=:categorySlug
+GET /api/articles?tag=:tagSlug
+GET /api/search?q=:query
+GET /api/categories
+GET /api/tags
+```
+
+API behavior:
+
+- Return JSON with consistent typed response structures.
+- Only return published articles.
+- Support pagination on listing and search endpoints.
+- Search title, description, aliases/metadata, and Markdown content.
+- Return article categories, tags, relations, and metadata in article detail responses.
+- Use appropriate HTTP status codes and JSON error responses.
+- Enable CORS for the local Vite development URL.
+- Add clear module separation, for example:
+
+```text
+src/
+├── main.rs
+├── app.rs
+├── config.rs
+├── db.rs
+├── error.rs
+├── models/
+├── routes/
+└── services/
+```
+
+Do not place the whole application in one Rust file.
+
+## MySQL schema requirements
+
+Use and improve the existing migration in `Mangawiki-new/database/migrations/`.
+
+Keep the existing core tables:
+
+- `articles`
+- `categories`
+- `tags`
+- `article_categories`
+- `article_tags`
+- `article_relations`
+- `media`
+
+Requirements:
+
+- Preserve UTF-8 support using `utf8mb4`.
+- Use UUID strings for article and media IDs.
+- Store arbitrary old Zola `extra` frontmatter in `articles.metadata` JSON.
+- Ensure lookup indexes exist for slug, article type, publish status, category/tag relations, and search.
+- Include both `.up.sql` and `.down.sql` migrations.
+- Do not apply destructive migrations automatically.
+
+## Markdown importer requirements
+
+Implement a functional Rust importer in `Mangawiki-new/migration`.
+
+It must read all Markdown article files from `manga-wiki/content/` and ignore section index files named `_index.md`.
+
+Parse Zola TOML frontmatter delimited by `+++`.
+
+For each Markdown page:
+
+- Infer the article type from the parent content directory.
+- Generate the canonical slug, for example `characters/sizuki`, `locations/hollow-meridian`, and `events/the-twin-stars`.
+- Import title, description, main Markdown body, `article_type`, cover/portrait path, spoiler, categories, tags, related articles, and all `extra` fields.
+- Store unused or variable `extra` properties in `metadata`.
+- Upsert data safely, so rerunning the importer does not create duplicates.
+- Import tags and categories plus their junction-table relations.
+- Import explicit related article links where they point to existing articles.
+- Print a summary: imported, updated, skipped, and failed.
+- Fail with readable errors if `DATABASE_URL` is missing or the source directory cannot be found.
+
+Document this usage:
+
+```powershell
+cd Mangawiki-new\backend
+sqlx migrate run --source ..\database\migrations
+
+cd ..\migration
+cargo run
+```
+
+## Frontend requirements
+
+Implement the website in `Mangawiki-new/frontend`.
+
+Use React Router, React Query, Axios, React Markdown, and Remark GFM, which are already installed.
+
+Replace the starter Vite screen entirely.
+
+Create a reusable structure, for example:
+
+```text
+src/
+├── api/
+├── components/
+│   ├── layout/
+│   ├── article/
+│   ├── search/
+│   └── ui/
+├── pages/
+├── hooks/
+├── types/
+├── App.tsx
+└── main.tsx
+```
+
+Required routes:
+
+```text
+/                         Homepage
+/articles/:slug           Article detail
+/characters               Character listing
+/locations                Location listing
+/organizations            Organization listing
+/abilities                Ability listing
+/events                   Event listing
+/lore                     Lore listing
+/weapons                  Weapon listing
+/species                  Species listing
+/story-arcs               Story arc listing
+/chapters                 Chapter listing
+/search                   Search page
+/categories/:slug         Category listing
+/tags/:slug               Tag listing
+```
+
+Required UI:
+
+- Header with responsive navigation.
+- Search form and search-results page.
+- Theme switcher with persisted light/dark choice in `localStorage`.
+- Homepage with featured/recent content drawn from the API.
+- Article detail with breadcrumbs, article type, title and description, table of contents generated from Markdown headings, spoiler disclosure, Markdown body, image/portrait infobox, metadata panel, categories and tags, and related articles.
+- Responsive article listing cards.
+- Empty, loading, and API-error states.
+- Random article button using `/api/articles/random`.
+- Accessible semantic HTML, visible focus states, and keyboard-friendly controls.
+- Preserve the existing editorial manga encyclopedia appearance. Reuse and adapt the old Zola CSS design from `manga-wiki/sass/style.scss`; do not retain Vite branding or generic starter styles.
+
+Assets should load from `frontend/public/images/` using paths such as `/images/characters/mayien.png`.
+
+## Development configuration
+
+Add frontend `.env.example`:
+
+```env
+VITE_API_BASE_URL=http://127.0.0.1:3000
+```
+
+Configure Vite proxying or Axios base URL so the frontend can use the backend locally.
+
+Add safe ignore files so these are never committed:
+
+```gitignore
+backend/.env
+frontend/.env
+frontend/node_modules/
+frontend/dist/
+backend/target/
+migration/target/
+```
+
+Do not expose database credentials in source code, logs, frontend code, or documentation examples.
+
+## Verification
+
+Before declaring the work complete, run and fix all issues from:
+
+```powershell
+cd Mangawiki-new\frontend
+npm run build
+
+cd ..\backend
+cargo fmt --check
+cargo check
+
+cd ..\migration
+cargo fmt --check
+cargo check
+```
+
+If MySQL is reachable, also run:
+
+```powershell
+cd Mangawiki-new\backend
+sqlx migrate info --source ..\database\migrations
+```
+
+Report clearly if database connection cannot be tested due to local MySQL, firewall, or credential configuration.
+
+Do not leave placeholder `Hello, world!`, Vite branding, mock-only article data, or unfinished TODO screens. Build usable production-quality source code.

@@ -70,6 +70,9 @@
         <loc>http://127.0.0.1:1111/characters/</loc>
     </url>
     <url>
+        <loc>http://127.0.0.1:1111/characters/kael/</loc>
+    </url>
+    <url>
         <loc>http://127.0.0.1:1111/characters/lyr-aven/</loc>
     </url>
     <url>

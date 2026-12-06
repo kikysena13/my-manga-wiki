@@ -25,6 +25,7 @@ status = ""
 first_appearance = ""
 quote = ""
 article_type = "Character"
+spoiler = ""
 related = []
 +++
 

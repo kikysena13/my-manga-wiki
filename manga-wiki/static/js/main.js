@@ -16,7 +16,7 @@ document.querySelectorAll('.main-nav a[href]').forEach((link)=>{
 const randomLink=document.querySelector('#random-article');
 if(randomLink){
   const articles=[
-    '/characters/kael/','/characters/lyr-aven/','/characters/maestro-senn/',
+    '/characters/mayien/','/characters/kael/','/characters/sizuki/','/characters/lyr-aven/','/characters/maestro-senn/',
     '/locations/hollow-meridian/','/organizations/the-unbound/','/organizations/sapphire-court/',
     '/abilities/ember-seal/','/events/the-ashen-crossing/','/lore/the-first-stars/',
     '/weapons/meridian-key/','/species/star-born/','/story-arcs/first-eclipse/',
