@@ -1,0 +1,14 @@
+[package]
+name = "mangawiki_importer"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+dotenvy = "0.15.7"
+gray_matter = "0.3.2"
+serde = { version = "1.0.229", features = ["derive"] }
+sqlx = { version = "0.9.1", features = ["runtime-tokio", "tls-rustls-ring-native-roots", "mysql", "chrono", "uuid"] }
+tokio = { version = "1.54.1", features = ["full"] }
+toml = "1.2.3"
+walkdir = "2.5.1"

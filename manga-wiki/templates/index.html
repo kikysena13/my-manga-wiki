@@ -5,7 +5,7 @@
   <section class="home-hero">
     <div class="home-hero-copy">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><span>Welcome to the archive</span></nav>
-      <p class="eyebrow">The encyclopedia of Asteria</p>
+      <p class="eyebrow">The encyclopedia of Mayien's world</p>
       <h1>{{ section.title }}</h1>
       <p class="lede">{{ section.description }}</p>
       <div class="hero-actions">
@@ -13,9 +13,9 @@
         <a class="text-link" href="{{ get_url(path='lore/') }}">Discover the world <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <a class="home-feature" href="{{ get_url(path='characters/asteria/') }}">
-      <img src="{{ get_url(path='images/characters/asteria.png') }}" alt="Asteria, the Witch Queen, before a magical vortex">
-      <span class="feature-caption"><small>Featured character</small><strong>Asteria</strong><span>Meet the Witch Queen →</span></span>
+    <a class="home-feature" href="{{ get_url(path='characters/mayien/') }}">
+      <img src="{{ get_url(path='images/characters/mayien.png') }}" alt="Mayien, Queen of the Nameless, before a magical vortex">
+      <span class="feature-caption"><small>Featured character</small><strong>Mayien</strong><span>Meet the Queen of the Nameless →</span></span>
     </a>
   </section>
 
@@ -28,6 +28,8 @@
       <a class="category-card" href="{{ get_url(path='characters/') }}"><span class="category-icon">人</span><span><strong>Characters</strong><small>Heroes, rivals &amp; legends</small></span><b>→</b></a>
       <a class="category-card" href="{{ get_url(path='locations/') }}"><span class="category-icon">地</span><span><strong>Locations</strong><small>Realms, cities &amp; landmarks</small></span><b>→</b></a>
       <a class="category-card" href="{{ get_url(path='organizations/') }}"><span class="category-icon">組</span><span><strong>Organizations</strong><small>Factions, orders &amp; courts</small></span><b>→</b></a>
+      <a class="category-card" href="{{ get_url(path='clan/') }}"><span class="category-icon">一</span><span><strong>Clan</strong><small>Families &amp; lineages</small></span><b>→</b></a>
+      <a class="category-card" href="{{ get_url(path='elements/') }}"><span class="category-icon">素</span><span><strong>Elements</strong><small>Elemental forces &amp; affinities</small></span><b>→</b></a>
       <a class="category-card" href="{{ get_url(path='abilities/') }}"><span class="category-icon">術</span><span><strong>Abilities</strong><small>Arts, powers &amp; techniques</small></span><b>→</b></a>
       <a class="category-card" href="{{ get_url(path='events/') }}"><span class="category-icon">史</span><span><strong>Events</strong><small>History-changing moments</small></span><b>→</b></a>
       <a class="category-card" href="{{ get_url(path='lore/') }}"><span class="category-icon">伝</span><span><strong>Lore</strong><small>Myths &amp; world history</small></span><b>→</b></a>
@@ -39,7 +41,7 @@
   <div class="home-columns">
     <section class="home-section">
       <div class="section-heading">
-        <div><p class="eyebrow">People of Asteria</p><h2>Featured characters</h2></div>
+        <div><p class="eyebrow">People of Mayien's world</p><h2>Featured characters</h2></div>
         <a class="text-link" href="{{ get_url(path='characters/') }}">All characters →</a>
       </div>
       <div class="character-grid">
@@ -61,7 +63,7 @@
         <div><p class="eyebrow">From the records</p><h2>Recently added</h2></div>
       </div>
       <div class="recent-list">
-        {% set recent = ["characters/asteria.md", "locations/hollow-meridian.md", "organizations/the-unbound.md", "abilities/ember-seal.md", "lore/the-first-stars.md", "chapters/chapter-01.md"] %}
+        {% set recent = ["characters/mayien.md", "locations/hollow-meridian.md", "organizations/the-unbound.md", "abilities/ember-seal.md", "lore/the-first-stars.md", "chapters/chapter-01.md"] %}
         {% for path in recent %}
         {% set page = get_page(path=path) %}
         <a class="recent-item" href="{{ page.permalink }}">

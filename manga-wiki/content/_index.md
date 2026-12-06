@@ -1,6 +1,6 @@
 +++
-title = "The Asteria Chronicles"
-description = "A complete encyclopedia of the star-bound world, its champions, forbidden realms, ancient powers, and histories."
+title = "The Queen of the Nameless"
+description = "A complete encyclopedia of Mayien, Queen of the Nameless, and the people, places, powers, and history of her world."
 sort_by = "title"
 template = "index.html"
 +++

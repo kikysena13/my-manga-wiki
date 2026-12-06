@@ -12,10 +12,6 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner header-main">
-      <a class="brand" href="{{ get_url(path='/') }}" aria-label="Asteria Archive home">
-        <span class="brand-mark">A</span>
-        <span><strong>{{ config.extra.brand }}</strong><small>{{ config.extra.subtitle }}</small></span>
-      </a>
       <form class="header-search" action="{{ get_url(path='search/') }}" method="get" role="search">
         <label class="sr-only" for="header-query">Search the archive</label>
         <input id="header-query" name="q" type="search" placeholder="Search the archive…" autocomplete="off">
@@ -28,10 +24,12 @@
     </div>
     <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
       <div class="nav-inner">
-        <a class="nav-home" href="{{ get_url(path='/') }}">Main page</a>
+        <a href="{{ get_url(path='/') }}">Main page</a>
         <a href="{{ get_url(path='characters/') }}">Characters</a>
         <a href="{{ get_url(path='locations/') }}">Locations</a>
         <a href="{{ get_url(path='organizations/') }}">Organizations</a>
+        <a href="{{ get_url(path='clan/') }}">Clan</a>
+        <a href="{{ get_url(path='elements/') }}">Elements</a>
         <a href="{{ get_url(path='abilities/') }}">Abilities</a>
         <a href="{{ get_url(path='events/') }}">Events</a>
         <a href="{{ get_url(path='lore/') }}">Lore</a>

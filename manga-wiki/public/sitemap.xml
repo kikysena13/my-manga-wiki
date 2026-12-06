@@ -4,6 +4,18 @@
         <loc>http://127.0.0.1:1111/</loc>
     </url>
     <url>
+        <loc>http://127.0.0.1:1111/Clan/</loc>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:1111/Clan/keyamore/</loc>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:1111/Elements/</loc>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:1111/Elements/keyamore/</loc>
+    </url>
+    <url>
         <loc>http://127.0.0.1:1111/abilities/</loc>
     </url>
     <url>
@@ -20,6 +32,9 @@
     </url>
     <url>
         <loc>http://127.0.0.1:1111/categories/characters/</loc>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:1111/categories/clan/</loc>
     </url>
     <url>
         <loc>http://127.0.0.1:1111/categories/events/</loc>
@@ -55,22 +70,25 @@
         <loc>http://127.0.0.1:1111/characters/</loc>
     </url>
     <url>
-        <loc>http://127.0.0.1:1111/characters/asteria/</loc>
-    </url>
-    <url>
-        <loc>http://127.0.0.1:1111/characters/kael/</loc>
-    </url>
-    <url>
         <loc>http://127.0.0.1:1111/characters/lyr-aven/</loc>
     </url>
     <url>
         <loc>http://127.0.0.1:1111/characters/maestro-senn/</loc>
     </url>
     <url>
+        <loc>http://127.0.0.1:1111/characters/mayien/</loc>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:1111/characters/sizuki/</loc>
+    </url>
+    <url>
         <loc>http://127.0.0.1:1111/events/</loc>
     </url>
     <url>
         <loc>http://127.0.0.1:1111/events/the-ashen-crossing/</loc>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:1111/events/the-twin-stars/</loc>
     </url>
     <url>
         <loc>http://127.0.0.1:1111/locations/</loc>
@@ -148,6 +166,12 @@
         <loc>http://127.0.0.1:1111/tags/kael-veyra/</loc>
     </url>
     <url>
+        <loc>http://127.0.0.1:1111/tags/keyamore/</loc>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:1111/tags/magic/</loc>
+    </url>
+    <url>
         <loc>http://127.0.0.1:1111/tags/meridian-key/</loc>
     </url>
     <url>
@@ -163,7 +187,7 @@
         <loc>http://127.0.0.1:1111/tags/outer-sky/</loc>
     </url>
     <url>
-        <loc>http://127.0.0.1:1111/tags/ratu-penyihir/</loc>
+        <loc>http://127.0.0.1:1111/tags/queen-of-the-nameless/</loc>
     </url>
     <url>
         <loc>http://127.0.0.1:1111/tags/refugees/</loc>
@@ -184,13 +208,13 @@
         <loc>http://127.0.0.1:1111/tags/sapphire/</loc>
     </url>
     <url>
-        <loc>http://127.0.0.1:1111/tags/sihir/</loc>
-    </url>
-    <url>
         <loc>http://127.0.0.1:1111/tags/spoiler/</loc>
     </url>
     <url>
         <loc>http://127.0.0.1:1111/tags/star-born/</loc>
+    </url>
+    <url>
+        <loc>http://127.0.0.1:1111/tags/the-twin-stars/</loc>
     </url>
     <url>
         <loc>http://127.0.0.1:1111/tags/veyra-house/</loc>

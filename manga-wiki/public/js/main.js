@@ -4,6 +4,15 @@ const navToggle=document.querySelector('.nav-toggle');
 const nav=document.querySelector('.main-nav');
 navToggle?.addEventListener('click',()=>{const open=nav.classList.toggle('open');navToggle.setAttribute('aria-expanded',String(open))});
 
+const currentPath=window.location.pathname.replace(/\/+$/,'')||'/';
+document.querySelectorAll('.main-nav a[href]').forEach((link)=>{
+  if(link.id==='random-article') return;
+  const linkPath=new URL(link.href,window.location.origin).pathname.replace(/\/+$/,'')||'/';
+  if(linkPath==='/'?currentPath==='/':currentPath===linkPath||currentPath.startsWith(`${linkPath}/`)){
+    link.setAttribute('aria-current','page');
+  }
+});
+
 const randomLink=document.querySelector('#random-article');
 if(randomLink){
   const articles=[

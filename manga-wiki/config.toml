@@ -1,6 +1,6 @@
 base_url = "http://127.0.0.1:1111/"
-title = "Asteria Archive"
-description = "An original manga universe encyclopedia"
+title = "Mayien Archive"
+description = "An encyclopedia of Mayien, Queen of the Nameless, and her world."
 default_language = "en"
 compile_sass = true
 build_search_index = true
@@ -22,5 +22,5 @@ include_content = true
 theme = "catppuccin-mocha"
 
 [extra]
-brand = "ASTERIA"
-subtitle = "Chronicles of the Star-Bound"
+brand = "MAYIEN"
+subtitle = "Queen of the Nameless"

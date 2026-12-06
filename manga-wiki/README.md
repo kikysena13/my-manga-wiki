@@ -1,4 +1,4 @@
-# Asteria Archive
+# Mayien Archive
 
 A complete static manga encyclopedia built with Zola, Tera, Sass, local SVG assets, and a lightweight Elasticlunr search index.
 
@@ -23,9 +23,9 @@ zola build
 
 The deployable output is written to `public/`.
 
-## Menambahkan karakter dan informasi
+## Adding characters and information
 
-Lihat [panduan menulis konten](PANDUAN-KONTEN.md). Profil Asteria yang memakai ilustrasi kiriman ada di `content/characters/asteria.md`.
+See the [content authoring guide](PANDUAN-KONTEN.md). Mayien, Queen of the Nameless, has a profile at `content/characters/mayien.md`.
 
 ## Deployment
 

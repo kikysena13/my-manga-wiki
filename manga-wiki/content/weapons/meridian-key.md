@@ -1,6 +1,6 @@
 +++
 title = "The Meridian Key"
-description = "An ancient instrument said to open or seal every rift in Asteria."
+description = "An ancient instrument said to open or seal every rift in Mayien's world."
 template = "page.html"
 
 [taxonomies]

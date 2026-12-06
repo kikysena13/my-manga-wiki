@@ -1,6 +1,6 @@
 +++
 title = "The Hollow Meridian"
-description = "A fractured celestial passage separating Asteria's mortal realms from the Outer Sky."
+description = "A fractured celestial passage separating the mortal realms from the Outer Sky."
 template = "page.html"
 
 [taxonomies]

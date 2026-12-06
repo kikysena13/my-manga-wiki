@@ -34,7 +34,8 @@
         {% if page.extra.weight %}<div><dt>Weight</dt><dd>{{ page.extra.weight }}</dd></div>{% endif %}
         {% if page.extra.species %}<div><dt>Species</dt><dd>{{ page.extra.species }}</dd></div>{% endif %}
         {% if page.extra.occupation %}<div><dt>Occupation</dt><dd>{{ page.extra.occupation }}</dd></div>{% endif %}
-        {% if page.extra.affiliation %}<div><dt>Affiliation</dt><dd>{{ page.extra.affiliation }}</dd></div>{% endif %}
+        {% set affiliation_or_clan = page.extra.affiliation_or_clan | default(value=page.extra.affiliation) %}
+        {% if affiliation_or_clan %}<div><dt>Affiliation or Clan</dt><dd>{{ affiliation_or_clan }}</dd></div>{% endif %}
         {% if page.extra.status %}<div><dt>Status</dt><dd><span class="status-dot"></span>{{ page.extra.status }}</dd></div>{% endif %}
         {% if page.extra.first_appearance %}<div><dt>First appearance</dt><dd>{{ page.extra.first_appearance }}</dd></div>{% endif %}
       </dl>

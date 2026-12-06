@@ -1,79 +1,79 @@
-# Panduan menambahkan karakter
+# Guide to adding characters
 
-## Contoh: Asteria
+## Example: Mayien
 
-Profil Asteria sudah dibuat di `content/characters/asteria.md`. Gambar profilnya tersimpan lokal di `static/images/characters/asteria.png`, jadi situs tidak bergantung pada tautan gambar luar.
+Mayien, Queen of the Nameless, has a profile at `content/characters/mayien.md`. Her portrait is stored locally at `static/images/characters/mayien.png`, so the site does not depend on external image links.
 
-Saat `zola serve` berjalan, buka halaman **Characters** lalu pilih Asteria. Perubahan pada file konten akan dibangun ulang otomatis.
+While `zola serve` is running, open the **Characters** page and select Mayien. Changes to content files are rebuilt automatically.
 
-## Menambahkan karakter baru
+## Adding a new character
 
-1. Salin `templates/starter-character.md`.
-2. Simpan salinannya di `content/characters/`, misalnya `content/characters/nama-karakter.md`.
-3. Isi judul, ringkasan, metadata, dan bagian-bagian Markdown di file tersebut.
-4. Letakkan gambar di `static/images/characters/`, lalu isi `portrait` dengan path relatif terhadap folder `static/`, misalnya `images/characters/nama-karakter.png`.
-5. Simpan file. Zola akan menampilkan karakter baru di daftar **Characters**.
+1. Copy `templates/starter-character.md`.
+2. Save the copy in `content/characters/`, for example as `content/characters/character-name.md`.
+3. Complete its title, summary, metadata, and Markdown sections.
+4. Put the image in `static/images/characters/`, then set `portrait` to its path relative to `static/`, for example `images/characters/character-name.png`.
+5. Save the file. Zola will show the new character in the **Characters** index.
 
-## Mengisi informasi
+## Filling in the information
 
-Di bagian paling atas file Markdown, antara dua baris `+++`, isi front matter TOML:
+At the top of the Markdown file, between the two `+++` lines, fill in the TOML front matter:
 
 ```toml
-title = "Nama Karakter"
-description = "Ringkasan singkat yang tampil di daftar dan halaman profil."
+title = "Character Name"
+description = "A short summary displayed in lists and on the profile page."
 template = "character.html"
 
 [taxonomies]
 categories = ["Characters"]
-tags = ["Tokoh Utama"]
+tags = ["Main Character"]
 
 [extra]
-name = "Nama Karakter"
-portrait = "images/characters/nama-karakter.png"
-aliases = ["Nama panggilan"]
-titles = ["Gelar"]
+name = "Character Name"
+portrait = "images/characters/character-name.png"
+aliases = ["Nickname"]
+titles = ["Title"]
 age = "18"
-gender = "Perempuan"
-birthday = "12 Mei"
+gender = "Female"
+birthday = "May 12"
 height = "165 cm"
-species = "Manusia"
-occupation = "Penjaga"
-affiliation = "Nama organisasi"
-status = "Aktif"
+species = "Human"
+occupation = "Guardian"
+affiliation = "Organization Name"
+status = "Active"
 first_appearance = "Chapter 1"
-quote = "Kutipan karakter"
+quote = "Character quote"
 article_type = "Character"
 ```
 
-Hapus baris untuk informasi yang belum diketahui atau biarkan nilainya kosong. Kolom kosong tidak ditampilkan di panel profil. Jangan menebak fakta cerita yang belum ditetapkan.
+Remove fields whose information is unknown, or leave their values empty. Empty fields are not displayed in the profile panel. Do not invent story facts that have not been established.
 
-Setelah baris penutup `+++`, tulis isi profil menggunakan Markdown. Judul `#` menjadi bagian halaman, contohnya:
+After the closing `+++` line, write the profile in Markdown. Each `#` heading becomes a page section, for example:
 
 ```markdown
-# Kepribadian
-Tulis informasi kepribadian di sini.
+# Personality
+Write the character's personality here.
 
-# Penampilan
-Tulis ciri-ciri yang sudah ditetapkan.
+# Appearance
+Write the established physical traits here.
 
-# Latar belakang
-Tulis riwayat karakter.
+# Background
+Write the character's history here.
 
-# Kekuatan dan kemampuan
-Tulis kemampuan serta batasannya.
+# Powers and abilities
+Write the character's abilities and their limitations here.
 
-# Hubungan
-Tulis hubungan dengan tokoh lain.
+# Relationships
+Write the character's relationships with other figures here.
 ```
 
-Bagian yang tidak diperlukan boleh dihapus. Gunakan tautan internal untuk menghubungkan artikel, misalnya `[Organisasi Contoh](/organizations/contoh/)`.
+You may remove sections that are not needed. Use internal links to connect articles, for example `[Example Organization](/organizations/example/)`.
 
-## Lokasi file yang sering dipakai
+## Frequently used file locations
 
-- Artikel karakter: `content/characters/`
-- Gambar karakter: `static/images/characters/`
-- Template untuk membuat profil baru: `templates/starter-character.md`
-- Tampilan panel informasi karakter: `templates/character.html`
-- Daftar karakter dibuat otomatis dari file artikel di folder karakter.
+- Character articles: `content/characters/`
+- Character images: `static/images/characters/`
+- Template for a new profile: `templates/starter-character.md`
+- Character profile panel: `templates/character.html`
+- The character index is generated automatically from the articles in the character folder.
 
-Jalankan `zola serve` untuk pratinjau lokal atau `zola build` untuk memastikan situs berhasil dibangun.
+Run `zola serve` for a local preview, or `zola build` to ensure the site builds successfully.

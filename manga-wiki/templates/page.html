@@ -5,10 +5,13 @@
   <header class="article-header">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="{{ get_url(path='/') }}">Archive</a><span>›</span>
-      {% if page.ancestors | length > 1 %}<a href="{{ get_url(path=page.components[0] ~ '/') }}">{{ page.components[0] | replace(from="-", to=" ") | title }}</a><span>›</span>{% endif %}
+      {% if page.ancestors | length > 1 %}<a href="{{ get_url(path=page.components[0] ~ '/') }}">{{ page.components[0] |
+        replace(from="-", to=" ") | title }}</a><span>›</span>{% endif %}
       <span>{{ page.title }}</span>
     </nav>
-    <div class="article-tabs"><span class="active">Article</span><a href="{{ get_url(path='search/') }}">Explore related entries</a><span class="article-type">{{ page.extra.article_type | default(value="Archive entry") }}</span></div>
+    <div class="article-tabs"><span class="active">Article</span><a href="{{ get_url(path='search/') }}">Explore related
+        entries</a><span class="article-type">{{ page.extra.article_type | default(value="Archive entry") }}</span>
+    </div>
     <p class="eyebrow">{{ page.extra.article_type | default(value="Archive entry") }}</p>
     <h1>{{ page.title }}</h1>
     {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
@@ -16,18 +19,35 @@
   <div class="wiki-columns generic-columns">
     <aside class="article-rail">{% include "partials/toc.html" %}</aside>
     <div class="article-main">
-      {% if page.extra.spoiler %}<details class="spoiler"><summary>Spoiler warning — major story information</summary><div>{{ page.extra.spoiler }}</div></details>{% endif %}
+      {% if page.extra.spoiler %}<details class="spoiler">
+        <summary>Spoiler warning — major story information</summary>
+        <div>{{ page.extra.spoiler }}</div>
+      </details>{% endif %}
       <div class="article-body">{{ page.content | safe }}</div>
       {% if page.extra.related %}
-      <section class="related-panel"><h2>Related articles</h2><ul>{% for item in page.extra.related %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul></section>
+      <section class="related-panel">
+        <h2>Related articles</h2>
+        <ul>{% for item in page.extra.related %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>
+      </section>
       {% endif %}
-      {% if page.taxonomies.tags %}<section class="related-panel"><h2>Topics</h2><div class="tag-list">{% for tag in page.taxonomies.tags %}<a href="{{ get_taxonomy_url(kind='tags', name=tag) }}">{{ tag }}</a>{% endfor %}</div></section>{% endif %}
+      {% if page.taxonomies.tags %}<section class="related-panel">
+        <h2>Topics</h2>
+        <div class="tag-list">{% for tag in page.taxonomies.tags %}<a
+            href="{{ get_taxonomy_url(kind='tags', name=tag) }}">{{ tag }}</a>{% endfor %}</div>
+      </section>{% endif %}
     </div>
     <aside class="infobox generic-infobox">
-      {% if page.extra.cover %}<img class="infobox-portrait" src="{{ get_url(path=page.extra.cover) }}" alt="{{ page.title }} illustration">{% endif %}
-      <div class="infobox-heading"><h2>{{ page.title }}</h2><p>{{ page.extra.article_type | default(value="Archive entry") }}</p></div>
+      {% if page.extra.cover %}<img class="infobox-portrait" src="{{ get_url(path=page.extra.cover) }}"
+        alt="{{ page.title }} illustration">{% endif %}
+      <div class="infobox-heading">
+        <h2>{{ page.title }}</h2>
+        <p>{{ page.extra.article_type | default(value="Archive entry") }}</p>
+      </div>
       {% if page.description %}<p class="infobox-description">{{ page.description }}</p>{% endif %}
-      {% if page.taxonomies.categories %}<dl>{% for category in page.taxonomies.categories %}<div><dt>Category</dt><dd><a href="{{ get_taxonomy_url(kind='categories', name=category) }}">{{ category }}</a></dd></div>{% endfor %}</dl>{% endif %}
+      {% if page.taxonomies.categories %}<dl>{% for category in page.taxonomies.categories %}<div>
+          <dt>Category</dt>
+          <dd><a href="{{ get_taxonomy_url(kind='categories', name=category) }}">{{ category }}</a></dd>
+        </div>{% endfor %}</dl>{% endif %}
     </aside>
   </div>
 </article>

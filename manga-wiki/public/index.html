@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Asteria Chronicles — Asteria Archive</title>
-  <meta name="description" content="A complete encyclopedia of the star-bound world, its champions, forbidden realms, ancient powers, and histories.">
+  <title>The Queen of the Nameless — Mayien Archive</title>
+  <meta name="description" content="A complete encyclopedia of Mayien, Queen of the Nameless, and the people, places, powers, and history of her world.">
   <link rel="stylesheet" href="http://127.0.0.1:1111/style.css">
   <script>document.documentElement.dataset.theme=localStorage.getItem('a-theme')||'light';</script>
 </head>
@@ -12,10 +12,6 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner header-main">
-      <a class="brand" href="http://127.0.0.1:1111" aria-label="Asteria Archive home">
-        <span class="brand-mark">A</span>
-        <span><strong>ASTERIA</strong><small>Chronicles of the Star-Bound</small></span>
-      </a>
       <form class="header-search" action="http://127.0.0.1:1111/search" method="get" role="search">
         <label class="sr-only" for="header-query">Search the archive</label>
         <input id="header-query" name="q" type="search" placeholder="Search the archive…" autocomplete="off">
@@ -28,10 +24,12 @@
     </div>
     <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
       <div class="nav-inner">
-        <a class="nav-home" href="http://127.0.0.1:1111">Main page</a>
+        <a href="http://127.0.0.1:1111">Main page</a>
         <a href="http://127.0.0.1:1111/characters">Characters</a>
         <a href="http://127.0.0.1:1111/locations">Locations</a>
         <a href="http://127.0.0.1:1111/organizations">Organizations</a>
+        <a href="http://127.0.0.1:1111/clan">Clan</a>
+        <a href="http://127.0.0.1:1111/elements">Elements</a>
         <a href="http://127.0.0.1:1111/abilities">Abilities</a>
         <a href="http://127.0.0.1:1111/events">Events</a>
         <a href="http://127.0.0.1:1111/lore">Lore</a>
@@ -46,17 +44,17 @@
   <section class="home-hero">
     <div class="home-hero-copy">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><span>Welcome to the archive</span></nav>
-      <p class="eyebrow">The encyclopedia of Asteria</p>
-      <h1>The Asteria Chronicles</h1>
-      <p class="lede">A complete encyclopedia of the star-bound world, its champions, forbidden realms, ancient powers, and histories.</p>
+      <p class="eyebrow">The encyclopedia of Mayien's world</p>
+      <h1>The Queen of the Nameless</h1>
+      <p class="lede">A complete encyclopedia of Mayien, Queen of the Nameless, and the people, places, powers, and history of her world.</p>
       <div class="hero-actions">
         <a class="button button-primary" href="http://127.0.0.1:1111/characters">Browse characters</a>
         <a class="text-link" href="http://127.0.0.1:1111/lore">Discover the world <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <a class="home-feature" href="http://127.0.0.1:1111/characters/asteria">
-      <img src="http://127.0.0.1:1111/images/characters/asteria.png" alt="Asteria, the Witch Queen, before a magical vortex">
-      <span class="feature-caption"><small>Featured character</small><strong>Asteria</strong><span>Meet the Witch Queen →</span></span>
+    <a class="home-feature" href="http://127.0.0.1:1111/characters/mayien">
+      <img src="http://127.0.0.1:1111/images/characters/mayien.png" alt="Mayien, Queen of the Nameless, before a magical vortex">
+      <span class="feature-caption"><small>Featured character</small><strong>Mayien</strong><span>Meet the Queen of the Nameless →</span></span>
     </a>
   </section>
 
@@ -69,6 +67,8 @@
       <a class="category-card" href="http://127.0.0.1:1111/characters"><span class="category-icon">人</span><span><strong>Characters</strong><small>Heroes, rivals &amp; legends</small></span><b>→</b></a>
       <a class="category-card" href="http://127.0.0.1:1111/locations"><span class="category-icon">地</span><span><strong>Locations</strong><small>Realms, cities &amp; landmarks</small></span><b>→</b></a>
       <a class="category-card" href="http://127.0.0.1:1111/organizations"><span class="category-icon">組</span><span><strong>Organizations</strong><small>Factions, orders &amp; courts</small></span><b>→</b></a>
+      <a class="category-card" href="http://127.0.0.1:1111/clan"><span class="category-icon">一</span><span><strong>Clan</strong><small>Families &amp; lineages</small></span><b>→</b></a>
+      <a class="category-card" href="http://127.0.0.1:1111/elements"><span class="category-icon">素</span><span><strong>Elements</strong><small>Elemental forces &amp; affinities</small></span><b>→</b></a>
       <a class="category-card" href="http://127.0.0.1:1111/abilities"><span class="category-icon">術</span><span><strong>Abilities</strong><small>Arts, powers &amp; techniques</small></span><b>→</b></a>
       <a class="category-card" href="http://127.0.0.1:1111/events"><span class="category-icon">史</span><span><strong>Events</strong><small>History-changing moments</small></span><b>→</b></a>
       <a class="category-card" href="http://127.0.0.1:1111/lore"><span class="category-icon">伝</span><span><strong>Lore</strong><small>Myths &amp; world history</small></span><b>→</b></a>
@@ -80,28 +80,10 @@
   <div class="home-columns">
     <section class="home-section">
       <div class="section-heading">
-        <div><p class="eyebrow">People of Asteria</p><h2>Featured characters</h2></div>
+        <div><p class="eyebrow">People of Mayien's world</p><h2>Featured characters</h2></div>
         <a class="text-link" href="http://127.0.0.1:1111/characters">All characters →</a>
       </div>
       <div class="character-grid">
-        
-        
-        
-        <a class="character-card" href="http://127.0.0.1:1111/characters/asteria/">
-          <div class="character-portrait">
-            <img src="http://127.0.0.1:1111/images/characters/asteria.png" alt="Asteria" loading="lazy">
-          </div>
-          <div class="character-card-copy"><small>Ratu penyihir</small><h3>Asteria</h3><span>Ratu penyihir yang digambarkan berdiri di hadapan pusaran magis.</span></div>
-        </a>
-        
-        
-        
-        <a class="character-card" href="http://127.0.0.1:1111/characters/kael/">
-          <div class="character-portrait">
-            <img src="http://127.0.0.1:1111/images/characters/kael.svg" alt="Kael Veyra" loading="lazy">
-          </div>
-          <div class="character-card-copy"><small>Wayfinder</small><h3>Kael Veyra</h3><span>The exiled bearer of the Ember Seal and central protagonist of the Asteria Chronicles.</span></div>
-        </a>
         
         
         
@@ -122,6 +104,24 @@
         </a>
         
         
+        
+        <a class="character-card" href="http://127.0.0.1:1111/characters/mayien/">
+          <div class="character-portrait">
+            <img src="http://127.0.0.1:1111/images/characters/mayien.png" alt="Mayien" loading="lazy">
+          </div>
+          <div class="character-card-copy"><small>Queen of the Nameless</small><h3>Mayien</h3><span>The Queen of the Nameless</span></div>
+        </a>
+        
+        
+        
+        <a class="character-card" href="http://127.0.0.1:1111/characters/sizuki/">
+          <div class="character-portrait">
+            <img src="http://127.0.0.1:1111/images/characters/sizuki/sizuki no mark.png" alt="Sizuki Senawari" loading="lazy">
+          </div>
+          <div class="character-card-copy"><small>Unknown</small><h3>Sizuki Senawari</h3><span>The thirteenth-strongest Senawari, a young fighter living in Mayien&#39;s overwhelming shadow.</span></div>
+        </a>
+        
+        
       </div>
     </section>
     <aside class="home-section updates-panel">
@@ -132,16 +132,16 @@
         
         
         
-        <a class="recent-item" href="http://127.0.0.1:1111/characters/asteria/">
+        <a class="recent-item" href="http://127.0.0.1:1111/characters/mayien/">
           <span class="recent-type">Character</span>
-          <span><strong>Asteria</strong><small>Ratu penyihir yang digambarkan berdiri di hadapan pusaran magis.</small></span>
+          <span><strong>Mayien</strong><small>The Queen of the Nameless</small></span>
           <b aria-hidden="true">→</b>
         </a>
         
         
         <a class="recent-item" href="http://127.0.0.1:1111/locations/hollow-meridian/">
           <span class="recent-type">Location</span>
-          <span><strong>The Hollow Meridian</strong><small>A fractured celestial passage separating Asteria&#39;s mortal realms from the Outer Sky.</small></span>
+          <span><strong>The Hollow Meridian</strong><small>A fractured celestial passage separating the mortal realms from the Outer Sky.</small></span>
           <b aria-hidden="true">→</b>
         </a>
         
@@ -162,7 +162,7 @@
         
         <a class="recent-item" href="http://127.0.0.1:1111/lore/the-first-stars/">
           <span class="recent-type">Lore</span>
-          <span><strong>The First Stars</strong><small>The founding myth of Asteria and account of the seven stars that shaped creation.</small></span>
+          <span><strong>The First Stars</strong><small>The founding myth of Mayien&#39;s world and account of the seven stars that shaped creation.</small></span>
           <b aria-hidden="true">→</b>
         </a>
         
@@ -181,8 +181,8 @@
   </main>
   <footer class="site-footer">
     <div>
-      <strong>ASTERIA</strong>
-      <p>An original manga universe encyclopedia</p>
+      <strong>MAYIEN</strong>
+      <p>An encyclopedia of Mayien, Queen of the Nameless, and her world.</p>
     </div>
     <nav aria-label="Footer">
       <a href="http://127.0.0.1:1111/characters">Characters</a>
