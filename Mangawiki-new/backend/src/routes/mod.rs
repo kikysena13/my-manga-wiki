@@ -151,10 +151,15 @@ async fn article_from_row(
             slug: r.try_get("slug").unwrap_or_default(),
         })
         .collect();
-    let metadata_raw: Option<String> = row.try_get("metadata").ok();
-    let metadata = metadata_raw
-        .and_then(|v| serde_json::from_str(&v).ok())
-        .unwrap_or_else(|| serde_json::json!({}));
+    let metadata = if let Ok(raw) = row.try_get::<serde_json::Value, _>("metadata") {
+        raw
+    } else if let Ok(raw) = row.try_get::<String, _>("metadata") {
+        serde_json::from_str(&raw).unwrap_or_else(|_| serde_json::json!({}))
+    } else if let Ok(raw) = row.try_get::<Vec<u8>, _>("metadata") {
+        serde_json::from_slice(&raw).unwrap_or_else(|_| serde_json::json!({}))
+    } else {
+        serde_json::json!({})
+    };
     Ok(Json(ArticleDetail {
         summary: ArticleSummary {
             id: id.clone(),

@@ -61,8 +61,43 @@ fn string(table: &toml::Table, key: &str) -> Option<String> {
     table.get(key).and_then(|v| v.as_str()).map(str::to_string)
 }
 
+fn matches_import_target(path: &Path, source: &Path, only: Option<&str>) -> bool {
+    let Some(target) = only else {
+        return true;
+    };
+    path.strip_prefix(source)
+        .map(|relative| {
+            let relative = relative.to_string_lossy().replace('\\', "/");
+            let target = target.trim_end_matches('/');
+            relative == target || relative.starts_with(&format!("{target}/"))
+        })
+        .unwrap_or(false)
+}
+
 #[tokio::main]
 async fn main() -> Result<()> {
+    let mut args = std::env::args().skip(1);
+    let only = match args.next() {
+        None => None,
+        Some(flag) if flag == "--only" => Some(
+            args.next()
+                .ok_or_else(|| {
+                    anyhow!("usage: mangawiki_importer [--only <content-relative-path>]")
+                })?
+                .replace('\\', "/"),
+        ),
+        Some(_) => {
+            return Err(anyhow!(
+                "usage: mangawiki_importer [--only <content-relative-path>]"
+            ));
+        }
+    };
+    if args.next().is_some() {
+        return Err(anyhow!(
+            "usage: mangawiki_importer [--only <content-relative-path>]"
+        ));
+    }
+
     dotenvy::from_filename("../backend/.env").ok();
     dotenvy::dotenv().ok();
     let database_url = std::env::var("DATABASE_URL")
@@ -91,6 +126,9 @@ async fn main() -> Result<()> {
 
     for entry in WalkDir::new(&source).into_iter().filter_map(|e| e.ok()) {
         let path = entry.path();
+        if !matches_import_target(path, &source, only.as_deref()) {
+            continue;
+        }
         if !path.is_file() || path.extension().and_then(|v| v.to_str()) != Some("md") {
             continue;
         }
@@ -188,8 +226,17 @@ async fn main() -> Result<()> {
         }
     }
 
+    if only.is_some() && seen.is_empty() {
+        return Err(anyhow!(
+            "the selected markdown file was not imported; check the path and importer output"
+        ));
+    }
+
     for entry in WalkDir::new(&source).into_iter().filter_map(|e| e.ok()) {
         let path = entry.path();
+        if !matches_import_target(path, &source, only.as_deref()) {
+            continue;
+        }
         if !path.is_file()
             || path.extension().and_then(|v| v.to_str()) != Some("md")
             || path.file_name().and_then(|v| v.to_str()) == Some("_index.md")
@@ -303,8 +350,26 @@ async fn main() -> Result<()> {
         }
     }
 
+    let mut unpublished = 0usize;
+    if only.is_none() && failed == 0 {
+        let rows = sqlx::query("SELECT id,slug FROM articles WHERE is_published=TRUE")
+            .fetch_all(&pool)
+            .await?;
+        for row in rows {
+            let id: String = row.try_get("id")?;
+            let slug: String = row.try_get("slug")?;
+            if !seen.iter().any(|(source_slug, _)| source_slug == &slug) {
+                sqlx::query("UPDATE articles SET is_published=FALSE WHERE id=?")
+                    .bind(id)
+                    .execute(&pool)
+                    .await?;
+                unpublished += 1;
+            }
+        }
+    }
+
     println!(
-        "Import summary: imported={imported}, updated={updated}, skipped={skipped}, failed={failed}"
+        "Import summary: imported={imported}, updated={updated}, unpublished={unpublished}, skipped={skipped}, failed={failed}"
     );
     Ok(())
 }

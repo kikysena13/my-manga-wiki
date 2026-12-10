@@ -66,6 +66,7 @@ function Header() {
           <Link to="/events">Events</Link>
           <Link to="/lore">Lore</Link>
           <Link to="/weapons">Weapons</Link>
+          <Link to="/chapters">Chapters</Link>
           <Link to="/search">Search</Link>
           <a href="#random" onClick={randomArticle}>Random article</a>
         </div>
@@ -159,12 +160,37 @@ function ArticleDetail() {
     return { level, title, id: headingId(title) }
   }) || []
   const cover = imageUrl(article.cover_path)
+  const metadata = article.metadata || {}
+  const name = String(metadata.name || article.title)
+  const japaneseName = typeof metadata.japanese_name === 'string' ? metadata.japanese_name : ''
+  const quote = typeof metadata.quote === 'string' ? metadata.quote : ''
+  const infoboxRows: [string, unknown][] = [
+    ['Aliases', metadata.aliases],
+    ['Titles', metadata.titles],
+    ['Age', metadata.age],
+    ['Gender', metadata.gender],
+    ['Birthday', metadata.birthday],
+    ['Height', metadata.height],
+    ['Weight', metadata.weight],
+    ['Species', metadata.species],
+    ['Occupation', metadata.occupation],
+    ['Affiliation or Clan', metadata.affiliation_or_clan || metadata.affiliation],
+    ['Status', metadata.status],
+    ['First appearance', metadata.first_appearance],
+  ]
   return (
     <article className="wiki-article">
-      <header className="article-header"><nav className="breadcrumbs"><Link to="/">Archive</Link><span>›</span><span>{article.title}</span></nav><p className="eyebrow">{article.article_type}</p><h1>{article.title}</h1>{article.description && <p className="lede">{article.description}</p>}</header>
+      <header className="article-header">
+        <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Archive</Link><span>›</span>{article.categories?.[0] && <><Link to={`/${article.categories[0].slug}/`}>{article.categories[0].name}</Link><span>›</span></>}<span>{article.title}</span></nav>
+        <div className="article-tabs"><span className="active">Article</span><Link to={`/${article.categories?.[0]?.slug || 'articles'}/`}>{article.categories?.[0]?.name || 'Article'} index</Link><span className="article-type">{article.article_type}</span></div>
+        <p className="eyebrow">{article.article_type === 'Character' ? 'Character profile' : article.article_type}</p>
+        <h1>{article.title}</h1>
+        {article.description && <p className="lede">{article.description}</p>}
+      </header>
       <div className="wiki-columns">
         <aside className="article-rail"><nav className="toc-panel"><h2>Contents</h2>{headings.length ? <ol>{headings.map((heading) => <li key={heading.id}><a href={`#${heading.id}`}>{heading.title}</a></li>)}</ol> : <p>Sections will appear here as this entry grows.</p>}</nav></aside>
         <div className="article-main">
+          {quote && <blockquote className="character-quote">“{quote}”</blockquote>}
           {article.spoiler && <details className="spoiler"><summary>Spoiler warning — major story information</summary><div>{article.spoiler}</div></details>}
           <div className="article-body"><ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={{
             h1: ({children}) => <h1 id={headingId(String(children))}>{children}</h1>,
@@ -184,8 +210,8 @@ function ArticleDetail() {
           }}>{article.body_markdown || ''}</ReactMarkdown></div>
           {(article.relations?.length ?? 0) > 0 && <section className="related-panel"><h2>Related articles</h2><ul>{article.relations?.map((relation) => <li key={relation.slug}><Link to={`/articles/${relation.slug}`}>{relation.title}</Link></li>)}</ul></section>}
         </div>
-        <aside className="infobox">{cover && <img className="infobox-portrait" src={cover} alt={`${article.title} portrait`} />}<div className="infobox-heading"><h2>{article.title}</h2><p>{article.article_type}</p></div>
-          {article.metadata && <dl>{Object.entries(article.metadata).map(([key,value]) => value != null && value !== '' && <div key={key}><dt>{key.replace(/_/g,' ')}</dt><dd>{Array.isArray(value) ? value.join(', ') : String(value)}</dd></div>)}</dl>}
+        <aside className="infobox">{cover && <img className="infobox-portrait" src={cover} alt={`${name} portrait`} />}<div className="infobox-heading"><h2>{name}</h2>{japaneseName && <p>{japaneseName}</p>}</div>
+          {article.article_type === 'Character' && <dl>{infoboxRows.map(([label,value]) => value != null && value !== '' && <div key={label}><dt>{label}</dt><dd>{label === 'Status' && <span className="status-dot" />}{Array.isArray(value) ? value.join(', ') : String(value)}</dd></div>)}</dl>}
           {article.categories?.length > 0 && <div className="tag-list">{article.categories.map((item) => <Link key={item.slug} to={`/categories/${item.slug}`}>{item.name}</Link>)}</div>}
           {article.tags?.length > 0 && <div className="tag-list">{article.tags.map((item) => <Link key={item.slug} to={`/tags/${item.slug}`}>{item.name}</Link>)}</div>}
         </aside>
