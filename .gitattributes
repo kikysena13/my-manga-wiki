@@ -1,0 +1,4 @@
+/Mangawiki-new/backend/src/*.rs linguist-language=Rust
+/Mangawiki-new/backend/src/**/*.rs linguist-language=Rust
+/Mangawiki-new/migration/src/*.rs linguist-language=Rust
+/Mangawiki-new/migration/src/**/*.rs linguist-language=Rust
