@@ -37,7 +37,8 @@
       </section>{% endif %}
     </div>
     <aside class="infobox generic-infobox">
-      {% if page.extra.cover %}<img class="infobox-portrait" src="{{ get_url(path=page.extra.cover) }}"
+      {% set portrait = page.extra.cover | default(value=page.extra.portrait) %}
+      {% if portrait %}<img class="infobox-portrait" src="{{ get_url(path=portrait) }}"
         alt="{{ page.title }} illustration">{% endif %}
       <div class="infobox-heading">
         <h2>{{ page.title }}</h2>
