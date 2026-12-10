@@ -38,3 +38,6 @@ database/dumps/
 .idea/
 .DS_Store
 Thumbs.db
+
+/backend/target/
+/migration/target/
